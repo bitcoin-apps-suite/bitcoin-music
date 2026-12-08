@@ -1,5 +1,10 @@
 # CRITICAL Missing Blockchain Tasks for Bitcoin Music
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+
 ## Core Blockchain NFT Infrastructure (MUST HAVE!)
 
 ### 1. Save Music to BSV Blockchain Button
@@ -15,7 +20,7 @@
 ### 3. Share Issuance Against Music NFTs
 **Priority:** CRITICAL  
 **Token Reward:** 10,000,000 BMUSIC  
-**Description:** When user saves music to blockchain, automatically issue 1M shares as tokens. These shares receive dividends from streaming revenue.
+~~**Description:** When user saves music to blockchain, automatically issue 1M shares as tokens. These shares receive dividends from streaming revenue.~~ [[A1]](#amendments)
 
 ### 4. Streaming Revenue Distribution Architecture
 **Priority:** CRITICAL  
@@ -23,7 +28,7 @@
 **Description:** Build the complete micropayment streaming system where:
 - Listeners pay per play (e.g., 1 satoshi per stream)
 - Revenue flows to smart contract
-- Dividends auto-distributed to shareholders
+- ~~Dividends auto-distributed to shareholders~~ [[A1]](#amendments)
 - Real-time payment tracking
 
 ### 5. Music NFT Ownership Transfer
@@ -36,13 +41,13 @@
 **Token Reward:** 5,000,000 BMUSIC  
 **Description:** Store all music metadata on-chain: title, artist, genre, BPM, key, creation date, collaborators, etc. Make it queryable.
 
-### 7. Shareholder Dividend Claiming Interface
+### ~~7. Shareholder Dividend Claiming Interface~~ [[A1]](#amendments)
 **Priority:** CRITICAL  
 **Token Reward:** 7,500,000 BMUSIC  
-**Description:** Build interface where shareholders can:
-- View accumulated dividends
-- Claim dividends to wallet
-- Track dividend history
+~~**Description:** Build interface where shareholders can:~~ [[A1]](#amendments)
+- ~~View accumulated dividends~~ [[A1]](#amendments)
+- ~~Claim dividends to wallet~~ [[A1]](#amendments)
+- ~~Track dividend history~~ [[A1]](#amendments)
 - See revenue analytics
 
 ### 8. Music NFT Minting Interface

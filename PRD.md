@@ -1,6 +1,12 @@
 # Product Requirements Document (PRD)
 # Bitcoin Music - Decentralized DAW & Music NFT Platform
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+> 2. Amendment 2, 8 Dec 2026: Nothing on this page is an offer of shares or an investment. Investment in bCorp is by private placement only.
+
 ## Executive Summary
 
 Bitcoin Music is a revolutionary Digital Audio Workstation (DAW) and NFT marketplace that enables musicians to create, produce, tokenize, and monetize their music directly on the Bitcoin SV blockchain. As part of the Bitcoin Apps Suite (BAPS) ecosystem, it introduces the $BMusic token and integrates seamlessly with the Bitcoin-Exchange for trading music assets.
@@ -21,7 +27,7 @@ Bitcoin Music solves these problems by:
 - Enabling direct artist-to-fan transactions with instant payments
 - Creating immutable proof of ownership via blockchain timestamps
 - Tokenizing music as NFTs with automatic royalty distribution
-- Issuing fungible tokens (.ft) for revenue sharing
+- ~~Issuing fungible tokens (.ft) for revenue sharing~~ [[A2]](#amendments)
 - Integrating with Bitcoin-Exchange for global marketplace access
 
 ## Product Vision
@@ -46,7 +52,7 @@ Bitcoin Music solves these problems by:
 
 3. **Music Collectors/Fans**
    - NFT collectors
-   - Music investors
+   - ~~Music investors~~ [[A2]](#amendments)
    - Super fans
    - DJs seeking exclusive tracks
 
@@ -126,7 +132,7 @@ music.nft/
 ### 3. Revenue Tokenization
 
 #### Fungible Tokens (.ft)
-- **Revenue Shares**: Percentage of future earnings
+- ~~**Revenue Shares**: Percentage of future earnings~~ [[A2]](#amendments)
 - **Streaming Royalties**: Per-play payments
 - **Sync Licensing**: Media placement income
 - **Merchandise Rights**: Physical product sales
@@ -210,7 +216,7 @@ music.nft/
 2. **Create Project**: Start new or import existing
 3. **Produce Music**: Record, edit, mix
 4. **Mint NFT**: Set metadata and pricing
-5. **Issue Tokens**: Create revenue shares
+5. ~~**Issue Tokens**: Create revenue shares~~ [[A2]](#amendments)
 6. **List on Exchange**: Automatic marketplace listing
 7. **Earn Revenue**: Instant blockchain payments
 8. **Track Analytics**: Views, plays, earnings
@@ -221,7 +227,7 @@ music.nft/
 3. **Purchase NFT**: Buy with BSV via HandCash
 4. **Download Files**: Access full-quality audio
 5. **Trade Assets**: List on secondary market
-6. **Earn Royalties**: From revenue share tokens
+6. ~~**Earn Royalties**: From revenue share tokens~~ [[A2]](#amendments)
 7. **Support Artists**: Tips and subscriptions
 
 ## Monetization Model
@@ -243,7 +249,7 @@ music.nft/
 ### Artist Revenue Streams
 1. **NFT Sales**: Primary market sales
 2. **Royalties**: Secondary market (10% default)
-3. **Token Sales**: Revenue share tokens
+3. ~~**Token Sales**: Revenue share tokens~~ [[A2]](#amendments)
 4. **Streaming**: Per-play micropayments
 5. **Tips**: Direct fan support
 6. **Licensing**: Sync and sample clearance
@@ -346,4 +352,4 @@ music.nft/
 
 Bitcoin Music represents a paradigm shift in music creation and monetization. By combining professional production tools with blockchain ownership and direct monetization, we're creating a platform that truly serves artists and fans. The integration with the BAPS ecosystem and Bitcoin-Exchange ensures a robust marketplace for music assets, while the $BMusic token creates aligned incentives for all stakeholders.
 
-Our development bounty program, offering 1% equity per merged PR, ensures rapid development while building a committed community of contributors. With 49% of tokens allocated to development, we have significant resources to build a world-class platform that will revolutionize the music industry.
+~~Our development bounty program, offering 1% equity per merged PR, ensures rapid development while building a committed community of contributors. With 49% of tokens allocated to development, we have significant resources to build a world-class platform that will revolutionize the music industry.~~ [[A1]](#amendments)

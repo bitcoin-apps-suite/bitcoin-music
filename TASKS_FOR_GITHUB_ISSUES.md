@@ -1,5 +1,10 @@
 # Bitcoin Music Development Tasks
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+
 Total Token Allocation: 233,750,000 BMUSIC (23.4% of 1B total supply)
 Average Task Reward: ~2.5-5M BMUSIC per major feature
 
@@ -60,19 +65,19 @@ Encrypt music NFTs so only preview is free. Listeners must pay micropayments to 
 **Category:** Blockchain Core
 
 **📋 Description**
-Build the complete micropayment streaming system where listeners pay per play, revenue flows to smart contract, and dividends auto-distribute to shareholders.
+~~Build the complete micropayment streaming system where listeners pay per play, revenue flows to smart contract, and dividends auto-distribute to shareholders.~~ [[A1]](#amendments)
 
 **🎯 Requirements**
 - Smart contract development
 - Micropayment architecture
 - Real-time payment processing
-- Dividend calculation logic
+- ~~Dividend calculation logic~~ [[A1]](#amendments)
 
 **✅ Acceptance Criteria**
 - Pay-per-stream implementation (1 satoshi/play)
 - Automatic revenue collection
-- Real-time dividend distribution
-- Shareholder payment tracking
+- ~~Real-time dividend distribution~~ [[A1]](#amendments)
+- ~~Shareholder payment tracking~~ [[A1]](#amendments)
 - Revenue analytics dashboard
 
 ---
@@ -110,7 +115,7 @@ Implement actual BSV blockchain inscription for music files using micro-ordinals
 **Category:** Blockchain
 
 **📋 Description**
-Create a share token system where each music NFT can issue 1,000,000 shares that can be traded. Shareholders receive dividends from streaming revenue.
+~~Create a share token system where each music NFT can issue 1,000,000 shares that can be traded. Shareholders receive dividends from streaming revenue.~~ [[A1]](#amendments)
 
 **🎯 Requirements**
 - Smart contract development
@@ -121,8 +126,8 @@ Create a share token system where each music NFT can issue 1,000,000 shares that
 **✅ Acceptance Criteria**
 - Issue configurable shares per music NFT (default 1M)
 - Implement share trading mechanism
-- Create dividend distribution system
-- Add shareholder registry
+- ~~Create dividend distribution system~~ [[A1]](#amendments)
+- ~~Add shareholder registry~~ [[A1]](#amendments)
 - Build revenue tracking per NFT
 
 ---
@@ -134,7 +139,7 @@ Create a share token system where each music NFT can issue 1,000,000 shares that
 **Category:** Authentication
 
 **📋 Description**
-Integrate HandCash wallet for user authentication and payments. Enable users to pay for music, receive dividends, and trade shares.
+~~Integrate HandCash wallet for user authentication and payments. Enable users to pay for music, receive dividends, and trade shares.~~ [[A1]](#amendments)
 
 **🎯 Requirements**
 - HandCash API experience
@@ -146,7 +151,7 @@ Integrate HandCash wallet for user authentication and payments. Enable users to 
 - HandCash OAuth login
 - Wallet balance display
 - Payment processing for music purchases
-- Dividend receipt functionality
+- ~~Dividend receipt functionality~~ [[A1]](#amendments)
 - Transaction history
 
 ---
@@ -158,7 +163,7 @@ Integrate HandCash wallet for user authentication and payments. Enable users to 
 **Category:** Payments
 
 **📋 Description**
-Build pay-per-play streaming system where listeners pay micropayments to stream music, with revenue distributed to shareholders.
+~~Build pay-per-play streaming system where listeners pay micropayments to stream music, with revenue distributed to shareholders.~~ [[A1]](#amendments)
 
 **🎯 Requirements**
 - Micropayment implementation
@@ -170,7 +175,7 @@ Build pay-per-play streaming system where listeners pay micropayments to stream 
 - Micropayment per play (configurable rate)
 - Real-time payment processing
 - Revenue pool management
-- Automatic dividend distribution
+- ~~Automatic dividend distribution~~ [[A1]](#amendments)
 - Payment analytics dashboard
 
 ---
@@ -501,7 +506,7 @@ Build exchange for trading music shares with order books, charts, and market mak
 **Category:** Analytics
 
 **📋 Description**
-Build comprehensive analytics for tracking music revenue, plays, and shareholder returns.
+~~Build comprehensive analytics for tracking music revenue, plays, and shareholder returns.~~ [[A1]](#amendments)
 
 **🎯 Requirements**
 - Data visualization
@@ -513,7 +518,7 @@ Build comprehensive analytics for tracking music revenue, plays, and shareholder
 - Revenue tracking per track
 - Play count analytics
 - Geographic data
-- Shareholder returns
+- ~~Shareholder returns~~ [[A1]](#amendments)
 - Export reports
 
 ---
@@ -725,14 +730,14 @@ Enable staking of music NFTs and BMUSIC tokens for rewards and governance rights
 - DeFi protocols
 - Staking mechanisms
 - Smart contracts
-- Yield calculations
+- ~~Yield calculations~~ [[A1]](#amendments)
 
 **✅ Acceptance Criteria**
 - NFT staking pools
 - BMUSIC staking
 - Reward distribution
 - Governance voting
-- APY calculations
+- ~~APY calculations~~ [[A1]](#amendments)
 
 ---
 

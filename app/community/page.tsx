@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { 
   Users, 
   MessageCircle, 
@@ -15,6 +15,7 @@ import {
   MapPin,
   Ticket
 } from 'lucide-react'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 interface Artist {
   id: string
@@ -28,7 +29,7 @@ interface Artist {
 interface Post {
   id: string
   author: string
-  content: string
+  content: ReactNode
   likes: number
   comments: number
   shares: number
@@ -81,7 +82,7 @@ export default function CommunityPage() {
     {
       id: '1',
       author: 'Satoshi Sounds',
-      content: 'Just dropped my new Bitcoin Blues NFT! Limited edition with only 10,000 shares available. Each holder gets 12% APY dividends!',
+      content: <><del>Just dropped my new Bitcoin Blues NFT! Limited edition with only 10,000 shares available. Each holder gets 12% APY dividends!</del> <AmendmentMark n={1} /></>,
       likes: 234,
       comments: 45,
       shares: 12,
@@ -125,6 +126,7 @@ export default function CommunityPage() {
   return (
     <div className="min-h-screen p-4 pb-20">
       <div className="max-w-7xl mx-auto">
+        <Amendments items={[AMENDMENT_TEXT.noDividends]} />
         <header className="mb-8">
           <h1 className="text-3xl font-bold text-white flex items-center space-x-2">
             <Users className="w-8 h-8 text-bitcoin-orange" />

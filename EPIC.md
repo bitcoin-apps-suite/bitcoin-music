@@ -1,5 +1,10 @@
 # EPIC: Bitcoin Music Platform Development
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+
 ## Epic Overview
 
 **Epic Name**: Build Bitcoin Music - Decentralized DAW & NFT Marketplace  
@@ -50,7 +55,7 @@ Transform the music industry by building a fully decentralized Digital Audio Wor
 ### As a Music Fan/Collector
 - I want to discover and preview new music
 - I want to buy exclusive music NFTs from artists I love
-- I want to earn from revenue share tokens
+- ~~I want to earn from revenue share tokens~~ [[A1]](#amendments)
 - I want to trade music assets on secondary markets
 - I want to support artists directly with tips
 

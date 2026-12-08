@@ -3,6 +3,7 @@
 import React from 'react';
 import '../marketing.css';
 import './dark.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 const DarkMarketingPage: React.FC = () => {
   return (
@@ -194,62 +195,18 @@ const DarkMarketingPage: React.FC = () => {
               </div>
               <h3 className="feature-title">Fungible Token Royalties</h3>
               <p className="feature-description">
-                Issue fungible tokens for royalty shares. 
-                Fans can invest directly in their favorite artists' success.
+                <del>Issue fungible tokens for royalty shares. 
+                Fans can invest directly in their favorite artists' success.</del> <AmendmentMark n={2} />
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* Testimonials removed 8 Dec 2026, see Amendments */}
       <section className="testimonials-section">
         <div className="section-container">
-          <h2 className="section-title">Trusted by Artists</h2>
-          
-          <div className="testimonials-grid">
-            <div className="testimonial">
-              <div className="testimonial-content">
-                "Bitcoin Music has revolutionized how I distribute my music. 
-                I finally get paid instantly and fairly for every single stream."
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar"></div>
-                <div className="author-info">
-                  <div className="author-name">DJ Crypto</div>
-                  <div className="author-title">Electronic Music Producer</div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="testimonial">
-              <div className="testimonial-content">
-                "The NFT ownership model lets my fans truly own a piece of my art. 
-                It's created a whole new relationship with my audience."
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar"></div>
-                <div className="author-info">
-                  <div className="author-name">Luna Waves</div>
-                  <div className="author-title">Indie Artist</div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="testimonial">
-              <div className="testimonial-content">
-                "The 8-channel mixing desk rivals professional studios. 
-                I can create broadcast-quality tracks right from my browser."
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar"></div>
-                <div className="author-info">
-                  <div className="author-name">Beat Master Mike</div>
-                  <div className="author-title">Hip-Hop Producer</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <Amendments items={['example success stories removed. They were illustrations, not real users.', AMENDMENT_TEXT.noOffer]} />
         </div>
       </section>
 
