@@ -4,6 +4,7 @@
 > **Amendments**
 >
 > 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+> 2. Amendment 2, 8 Dec 2026: Nothing on this page is an offer of shares or an investment. Investment in bCorp is by private placement only.
 
 ## 🎯 Development Bounty Program
 
@@ -62,7 +63,7 @@ We have **49 tasks available** with **490,000,000 $BMusic tokens** to distribute
 - [ ] **TASK-026**: Create NFT gallery view for user's collection
 
 ### Token System (Priority: HIGH)
-- [ ] **TASK-027**: Implement fungible token (.ft) creation for revenue shares
+- [ ] ~~**TASK-027**: Implement fungible token (.ft) creation for revenue shares~~ [[A2]](#amendments)
 - [ ] **TASK-028**: Build token distribution calculator and UI
 - [ ] **TASK-029**: Create automatic royalty distribution system
 - [ ] **TASK-030**: Add staking mechanism for $BMusic tokens
