@@ -1,8 +1,13 @@
 # Bitcoin Music - Development TODO List
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+
 ## 🎯 Development Bounty Program
 
-**Each completed task = 1% equity in $BMusic (10,000,000 tokens)**
+~~**Each completed task = 1% equity in $BMusic (10,000,000 tokens)**~~ [[A1]](#amendments)
 
 We have **49 tasks available** with **490,000,000 $BMusic tokens** to distribute to developers who successfully merge PRs that complete these tasks.
 

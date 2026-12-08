@@ -1,5 +1,12 @@
 # Bitcoin Music 🎵
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+> 2. Amendment 2, 8 Dec 2026: Nothing on this page is an offer of shares or an investment. Investment in bCorp is by private placement only.
+> 3. Amendment 3, 8 Dec 2026: Token trading features described here are not offered by bCorp on this site.
+
 A revolutionary decentralized Digital Audio Workstation (DAW) and NFT marketplace built on Bitcoin SV blockchain. Create, produce, tokenize, and trade music as blockchain assets with professional-grade audio tools and Web3 monetization.
 
 **Developed by The Bitcoin Corporation LTD.**  
@@ -13,7 +20,7 @@ Bitcoin Music is part of the **Bitcoin Apps Suite (BAPS)** ecosystem - a compreh
 
 - **Create & Produce**: Full-featured DAW with virtual instruments, effects, and recording
 - **Tokenize**: Convert tracks, stems, and samples into tradeable NFT assets
-- **Monetize**: Issue fungible tokens (.ft) as revenue shares in music sales
+- ~~**Monetize**: Issue fungible tokens (.ft) as revenue shares in music sales~~ [[A2]](#amendments)
 - **Trade**: List music NFTs on the integrated Bitcoin-Exchange marketplace
 - **Collaborate**: Share projects and split royalties automatically via smart contracts
 
@@ -47,7 +54,7 @@ Bitcoin Music is part of the **Bitcoin Apps Suite (BAPS)** ecosystem - a compreh
 ### Trading & Marketplace
 - **Bitcoin-Exchange Integration**: List music NFTs on the central BAPS exchange
 - **P2P Trading**: Direct artist-to-fan transactions without intermediaries
-- **Revenue Shares**: Sell percentage ownership in future streaming/sales revenue
+- ~~**Revenue Shares**: Sell percentage ownership in future streaming/sales revenue~~ [[A2]](#amendments) [[A3]](#amendments)
 - **Auction System**: Time-based auctions for rare releases
 - **Secondary Market**: Royalties on all resales
 - **Global Distribution**: Instant worldwide access via blockchain
@@ -60,7 +67,7 @@ The $BMusic token powers the Bitcoin Music ecosystem:
 - **Storage Rights**: Pay for blockchain storage of audio files
 - **Trading Fees**: Reduced fees for NFT marketplace transactions
 - **Governance**: Vote on platform features and artist grants
-- **Staking Rewards**: Earn from platform revenue sharing
+- ~~**Staking Rewards**: Earn from platform revenue sharing~~ [[A1]](#amendments)
 - **Artist Support**: Fund emerging artists through DAO treasury
 
 ## 🛠️ Technology Stack
@@ -187,7 +194,7 @@ bitcoin-music/
 4. **Choose Token Type**:
    - **Unique NFT**: One-of-a-kind collectible
    - **Limited Edition**: Set supply (e.g., 100 copies)
-   - **Revenue Share**: Issue .ft tokens for royalty splitting
+   - ~~**Revenue Share**: Issue .ft tokens for royalty splitting~~ [[A2]](#amendments)
 5. **Set Pricing**:
    - Fixed price in BSV
    - Auction with reserve price

@@ -1,11 +1,13 @@
 'use client'
 
 import './TokenPage.css'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 export default function TokenPage() {
   return (
     <div className="token-page">
       <div className="token-container">
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
         {/* Hero Section */}
         <section className="token-hero">
           <h1><span style={{color: '#ffffff'}}>The</span> Bitcoin Music <span style={{color: '#ffffff'}}>Token</span></h1>
@@ -56,12 +58,12 @@ export default function TokenPage() {
                 for each successfully merged PR that adds meaningful features to the platform
               </li>
               <li>
-                <strong>Revenue Sharing:</strong> The Bitcoin Software Company intends to distribute 
-                dividends to token holders from music NFT sales and marketplace fees
+                <del><strong>Revenue Sharing:</strong> The Bitcoin Software Company intends to distribute 
+                dividends to token holders from music NFT sales and marketplace fees</del> <AmendmentMark n={1} />
               </li>
               <li>
-                <strong>Contribution = Ownership:</strong> Build features, receive tokens, share in the 
-                music platform success
+                <del><strong>Contribution = Ownership:</strong> Build features, receive tokens, share in the 
+                music platform success</del> <AmendmentMark n={1} />
               </li>
               <li>
                 <strong>Transparent Allocation:</strong> All token grants are recorded on-chain via BSV 
@@ -86,8 +88,8 @@ export default function TokenPage() {
                 capital raising. $BMUSIC tokens are rewards for contribution, not investment instruments
               </li>
               <li>
-                <strong>Future Equity:</strong> The Bitcoin Software Company may incorporate and offer 
-                regulated equity shares separately from the token system
+                <del><strong>Future Equity:</strong> The Bitcoin Software Company may incorporate and offer 
+                regulated equity shares separately from the token system</del> <AmendmentMark n={2} />
               </li>
             </ul>
           </div>
@@ -130,8 +132,8 @@ export default function TokenPage() {
                   <p className="price">2.5% fee</p>
                 </div>
                 <div className="stream featured">
-                  <h4>Revenue Shares</h4>
-                  <p>Trade .ft music royalties</p>
+                  <h4><del>Revenue Shares</del> <AmendmentMark n={2} /></h4>
+                  <p><del>Trade .ft music royalties</del> <AmendmentMark n={3} /></p>
                   <p className="price">1.5% fee</p>
                 </div>
                 <div className="stream">
@@ -154,7 +156,7 @@ export default function TokenPage() {
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
-                  <span>Dividends to $BMUSIC holders</span>
+                  <del><span>Dividends to $BMUSIC holders</span></del> <AmendmentMark n={1} />
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
@@ -162,8 +164,8 @@ export default function TokenPage() {
                 </div>
               </div>
               <p style={{textAlign: 'center', marginTop: '20px', fontSize: '14px', color: 'rgba(255, 255, 255, 0.6)'}}>
-                The Bitcoin Music marketplace enables artists to tokenize, sell shares, and trade their music,
-                generating platform fees that contribute to the ecosystem&apos;s sustainability.
+                <del>The Bitcoin Music marketplace enables artists to tokenize, sell shares, and trade their music,
+                generating platform fees that contribute to the ecosystem&apos;s sustainability.</del> <AmendmentMark n={1} />
               </p>
             </div>
           </div>
@@ -240,14 +242,14 @@ export default function TokenPage() {
           <h2>Legal & Regulatory Notice</h2>
           <div className="legal-content">
             <p>
-              <strong>Revenue Sharing Model:</strong> The $BMUSIC token is designed to enable revenue 
+              <del><strong>Revenue Sharing Model:</strong> The $BMUSIC token is designed to enable revenue 
               sharing with contributors through dividend distributions. Token holders may receive dividends 
-              based on platform revenues from subscriptions and NFT marketplace fees.
+              based on platform revenues from subscriptions and NFT marketplace fees.</del> <AmendmentMark n={1} />
             </p>
             <p>
-              <strong>Trading & Liquidity:</strong> The $BMUSIC token is intended to be freely tradable 
+              <del><strong>Trading & Liquidity:</strong> The $BMUSIC token is intended to be freely tradable 
               on the Bitcoin Exchange and associated platforms. We encourage an active secondary 
-              market to provide liquidity and price discovery for musicians&apos; work.
+              market to provide liquidity and price discovery for musicians&apos; work.</del> <AmendmentMark n={3} />
             </p>
             <p>
               <strong>Artist Revenue:</strong> 97.5% of all music NFT sales go directly to artists, 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Github, Users, Award, DollarSign, GitPullRequest, Code, Star, Zap } from 'lucide-react'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 interface Contributor {
   login: string
@@ -120,6 +121,7 @@ export default function ContributorsPage() {
       paddingTop: '60px'
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 20px' }}>
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer]} />
         {/* Header */}
         <div style={{ marginBottom: '40px' }}>
           <h1 style={{ 
@@ -558,8 +560,8 @@ export default function ContributorsPage() {
               }}>
                 {[
                   { icon: <Zap size={24} />, title: 'Task Rewards', desc: 'Earn BMUSIC for completing development tasks' },
-                  { icon: <Star size={24} />, title: 'Music Shares', desc: 'Buy shares in music NFTs with BMUSIC' },
-                  { icon: <DollarSign size={24} />, title: 'Revenue Dividends', desc: 'Receive dividends from music streaming revenue' },
+                  { icon: <Star size={24} />, title: <><del>Music Shares</del> <AmendmentMark n={2} /></>, desc: <del>Buy shares in music NFTs with BMUSIC</del> },
+                  { icon: <DollarSign size={24} />, title: <><del>Revenue Dividends</del> <AmendmentMark n={1} /></>, desc: <del>Receive dividends from music streaming revenue</del> },
                   { icon: <Users size={24} />, title: 'Governance', desc: 'Vote on platform decisions and features' },
                   { icon: <Code size={24} />, title: 'API Access', desc: 'Use BMUSIC for premium API features' },
                   { icon: <Award size={24} />, title: 'Artist Rewards', desc: 'Artists earn BMUSIC from plays and sales' }

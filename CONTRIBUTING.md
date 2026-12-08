@@ -1,12 +1,18 @@
 # Contributing to Bitcoin Music
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+> 2. Amendment 2, 8 Dec 2026: Nothing on this page is an offer of shares or an investment. Investment in bCorp is by private placement only.
+
 ## 🎯 Earn $BMusic Tokens for Your Contributions!
 
 Welcome to Bitcoin Music! We're building the future of decentralized music creation and monetization, and we want YOU to be part of it. Every successfully merged pull request that completes a task earns **10,000,000 $BMusic tokens** (1% of total supply).
 
 ## 💰 Token Distribution Program
 
-### Equity Structure
+### ~~Equity Structure~~ [[A1]](#amendments)
 - **Total Supply**: 1,000,000,000 $BMusic tokens
 - **Developer Allocation**: 490,000,000 tokens (49%)
 - **Per Task Reward**: 10,000,000 tokens (1%)

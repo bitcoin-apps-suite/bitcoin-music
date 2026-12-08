@@ -18,6 +18,7 @@ import {
   Users,
   Music
 } from 'lucide-react'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 interface MusicNFT {
   id: string
@@ -129,6 +130,7 @@ export default function MarketplacePage() {
   return (
     <div className="min-h-screen p-4 pb-20">
       <div className="max-w-7xl mx-auto">
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
         <header className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-4">Music NFT Marketplace</h1>
           <p className="text-gray-300">Discover, collect, and trade music NFTs with fractional ownership</p>
@@ -223,8 +225,8 @@ export default function MarketplacePage() {
                     <span className="text-white">{nft.availableShares.toLocaleString()} / {nft.shares.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-400">Dividend:</span>
-                    <span className="text-green-400">{nft.dividendRate}% APY</span>
+                    <span className="text-gray-400"><del>Dividend:</del></span>
+                    <span className="text-green-400"><del>{nft.dividendRate}% APY</del> <AmendmentMark n={1} /></span>
                   </div>
                 </div>
                 
@@ -237,10 +239,11 @@ export default function MarketplacePage() {
                 
                 <div className="flex gap-2">
                   <button 
-                    onClick={() => handlePurchase(nft, 1)}
-                    className="flex-1 py-2 bg-bitcoin-orange text-white font-semibold rounded-lg hover:bg-yellow-600 transition-colors"
+                    disabled
+                    title="Not offered (Amendment 2, 8 Dec 2026)"
+                    className="flex-1 py-2 bg-white/10 text-gray-400 font-semibold rounded-lg cursor-not-allowed"
                   >
-                    Buy Shares
+                    <del>Buy Shares</del> Not offered
                   </button>
                   <button className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
                     <Share2 className="w-5 h-5 text-gray-300" />

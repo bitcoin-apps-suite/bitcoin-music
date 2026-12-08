@@ -20,6 +20,7 @@ import {
   Key
 } from 'lucide-react'
 import { BSVWallet, connectToYoursWallet } from '@/lib/bsv/wallet'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 interface Asset {
   id: string
@@ -165,6 +166,7 @@ export default function WalletPage() {
   return (
     <div className="min-h-screen p-4 pb-20">
       <div className="max-w-7xl mx-auto">
+        <Amendments items={[AMENDMENT_TEXT.noDividends]} />
         <header className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-white flex items-center space-x-2">
@@ -351,7 +353,7 @@ export default function WalletPage() {
                       </div>
                       <div className="text-right">
                         <div className="font-semibold text-white">{nft.shares} shares</div>
-                        <div className="text-sm text-green-400">+{nft.dividendEarned} BSV earned</div>
+                        <div className="text-sm text-green-400"><del>+{nft.dividendEarned} BSV earned</del> <AmendmentMark n={1} /></div>
                       </div>
                     </div>
                   ))}
@@ -431,7 +433,7 @@ export default function WalletPage() {
             </div>
 
             <div className="glass-morphism rounded-xl p-6">
-              <h3 className="text-lg font-semibold text-white mb-4">Dividend Earnings</h3>
+              <h3 className="text-lg font-semibold text-white mb-4"><del>Dividend Earnings</del> <AmendmentMark n={1} /></h3>
               <div className="space-y-3">
                 <div className="text-center">
                   <div className="text-3xl font-bold text-green-400">0.0020 BSV</div>
@@ -443,8 +445,8 @@ export default function WalletPage() {
                     <span className="text-white">In 5 days</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-400">APY Average</span>
-                    <span className="text-green-400">9.8%</span>
+                    <span className="text-gray-400"><del>APY Average</del></span>
+                    <span className="text-green-400"><del>9.8%</del> <AmendmentMark n={1} /></span>
                   </div>
                 </div>
               </div>
