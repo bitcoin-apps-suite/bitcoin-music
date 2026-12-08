@@ -6,6 +6,8 @@
 > 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
 > 2. Amendment 2, 8 Dec 2026: Nothing on this page is an offer of shares or an investment. Investment in bCorp is by private placement only.
 > 3. Amendment 3, 8 Dec 2026: Token trading features described here are not offered by bCorp on this site.
+> 4. Amendment 4, 8 Dec 2026: a script that posted old task issues has been removed.
+> 5. Amendment 5, 8 Dec 2026: unused code containing old offer wording removed.
 
 A revolutionary decentralized Digital Audio Workstation (DAW) and NFT marketplace built on Bitcoin SV blockchain. Create, produce, tokenize, and trade music as blockchain assets with professional-grade audio tools and Web3 monetization.
 
