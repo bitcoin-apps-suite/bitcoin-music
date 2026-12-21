@@ -1,4 +1,4 @@
--- bMusicX record shop, phase 1 (docs/RECORD-SHOP.md). Not applied automatically.
+-- bMusicX record shop, phase 1 (docs/RECORD-SHOP.md). Applied to production 21 Dec 2026.
 -- Albums and tracks sold as limited runs: each buyer gets "copy N of M". The copy itself is a small 1Sat
 -- record in the buyer's own wallet; these tables hold the catalogue, the copy numbers and the stored quotes.
 -- Service-role only (RLS on, no policies), like the other bmusic_* tables. The public reads the view.

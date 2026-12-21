@@ -1,6 +1,6 @@
 # Record shop (bMusicX.com)
 
-**Status, 21 Dec 2026: built, switched off, not live.** The migration has not been applied to any database.
+**Status, 21 Dec 2026: built, switched off, not live.** The tables are in the production database, empty.
 
 The record shop sells albums and single tracks as limited runs. Each buyer gets a numbered copy, "copy N of M", which
 goes into their own bWalletX. bMusicX.com and the record shops in Scam City both link to it.
@@ -85,7 +85,6 @@ Tests: `bun test lib/bmusic/records.test.ts`
 ## Before this goes live
 
 - One real mint and one real send-on, to confirm how the wallet's `id:` tag is set.
-- Apply the migration.
 - Artist audio upload, and full playback for people who own a copy. Nothing is sold before both exist.
 - A review step for new releases, and a way to take one down.
 - Card payments come later.
