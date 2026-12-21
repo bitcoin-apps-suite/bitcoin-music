@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { NextResponse } from 'next/server'
-import { insert } from '@/lib/bmusic/db'
+import { insert, query } from '@/lib/bmusic/db'
 import { ARTIST_AUTH_PROTOCOL, verifyWalletSig } from '@/lib/bmusic/listeners'
+import { MAX_DRAFTS, sweepUploads } from '@/lib/bmusic/record-audio'
 import { fail, ipHash, readJson, shopRoute, tooMany, within } from '@/lib/bmusic/record-shop'
 import { cleanDraft, isIdentityKey } from '@/lib/bmusic/records'
 
@@ -12,7 +13,6 @@ export const dynamic = 'force-dynamic'
  * bytes are signed: sig = createSignature({ protocolID: ARTIST_AUTH_PROTOCOL, keyID: String(ts), counterparty: 'anyone',
  * data: utf8("record-release:<ts>:<draft>") }). Draft: { kind, title, artistName, coverUrl, runSize, priceCents,
  * tracks?: [{ title, seconds? }], payoutAddress?, owns_rights: true, suno_terms_ok: true }.
- * TODO (next phase): upload the full audio (private) into audio_refs, and refuse to publish without it.
  */
 export const POST = shopRoute(async (request) => {
   const b = await readJson(request, 64_000)
@@ -30,6 +30,10 @@ export const POST = shopRoute(async (request) => {
   if (!parsed || typeof parsed !== 'object') return fail(400, 'draft must be a JSON object')
   const clean = cleanDraft(parsed as Record<string, unknown>)
   if ('error' in clean) return fail(400, clean.error)
+
+  await sweepUploads()
+  const drafts = await query(`bmx_records?artist_identity_key=eq.${identityKey}&status=eq.draft&select=id&limit=${MAX_DRAFTS}`)
+  if (drafts.length >= MAX_DRAFTS) return fail(409, `you already have ${MAX_DRAFTS} drafts; publish one first`)
 
   const id = randomUUID()
   await insert('bmx_records', { id, artist_identity_key: identityKey, ...clean.row })
