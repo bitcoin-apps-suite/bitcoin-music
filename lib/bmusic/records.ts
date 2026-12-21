@@ -4,13 +4,10 @@
  * small JSON record ("copy N of M") on a 1-sat output locked to the buyer's own key. The audio is never inscribed.
  */
 import { OP, P2PKH, PublicKey, Script, Transaction, Utils } from '@bsv/sdk'
+import { cleanText, cleanUrl, COPY_BASKET, COPY_CONTENT_TYPE, COPY_PROTOCOL, isUuid, MAX_PRICE_CENTS, MAX_RUN, MAX_TRACKS, SHOP_FEE_PCT } from './record-copy'
 import { BRC29, paysQuote, serverIdentity, serverWallet, type QuoteOutput } from './server'
 
-export const COPY_CONTENT_TYPE = 'application/vnd.bmusic.copy+json'
-export const SHOP_FEE_PCT = 5
-export const MAX_RUN = 10_000
-export const MAX_PRICE_CENTS = 100_000
-export const MAX_TRACKS = 50
+export { cleanText, cleanUrl, COPY_CONTENT_TYPE, isUuid, MAX_PRICE_CENTS, MAX_RUN, MAX_TRACKS, SHOP_FEE_PCT }
 /** Largest raw transaction accepted, in bytes. */
 export const MAX_TX_BYTES = 200_000
 
@@ -46,15 +43,11 @@ export const inscriptionPrefix = (content: string) =>
     .writeOpCode(OP.OP_0).writeBin(Utils.toArray(content, 'utf8'))
     .writeOpCode(OP.OP_ENDIF).toHex()
 
-/** TODO: import P1SAT_PROTOCOL from @1sat/actions once it is installed here (value read from its 0.0.234). */
-export const P1SAT_PROTOCOL: [0, string] = [0, 'onesat']
-
 /**
  * The buyer's 1-sat output, for createAction. The buyer's wallet derives the key with
  * getPublicKey({ protocolID, keyID, counterparty: 'self', forSelf: true }) and appends P2PKH(key) to `scriptPrefix`.
- * TODO before going live: the wallet also expects an `id:` tag. The outpoint is unknown before signing, so how that
- * tag is set at mint is NOT verified. Needs one real mint and one real send-on.
- * No `collection:` tag: wallets read that as an outpoint, and a release id isn't one.
+ * It goes in bMusicX's own basket with bMusicX's own key (record-copy.ts): a wallet refuses a site that asks for its
+ * 1Sat keys, and the page needs this key again to play the record. NOT yet run against a real wallet.
  */
 export function copyOutput(r: RecordRelease, inscription: string, quoteId: string) {
   const keyID = `bmusicx-${quoteId}`
@@ -64,13 +57,12 @@ export function copyOutput(r: RecordRelease, inscription: string, quoteId: strin
     contentType: COPY_CONTENT_TYPE,
     content: inscription,
     scriptPrefix: inscriptionPrefix(inscription),
-    basket: '1sat',
-    protocolID: P1SAT_PROTOCOL,
+    basket: COPY_BASKET,
+    protocolID: COPY_PROTOCOL,
     keyID,
     counterparty: 'self',
     tags: [`type:${COPY_CONTENT_TYPE}`, 'origin', 'app:bmusicx', `name:${name}`],
-    // same shape as buildOrdinalCustomInstructions() in @1sat/actions
-    customInstructions: JSON.stringify({ protocolID: P1SAT_PROTOCOL, keyID, counterparty: 'self', app: 'bmusicx', name }),
+    customInstructions: JSON.stringify({ protocolID: COPY_PROTOCOL, keyID, counterparty: 'self', app: 'bmusicx', name }),
   }
 }
 
@@ -161,29 +153,6 @@ export const isIdentityKey = (v: unknown): v is string => {
     return false
   }
 }
-export const isUuid = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(v)
-
-/** One line of plain text, or null: no control characters, line breaks or text-direction overrides. */
-export function cleanText(v: unknown, max: number): string | null {
-  if (typeof v !== 'string' || v.length > max * 4) return null
-  const s = v.normalize('NFC').trim()
-  if (!s || s.length > max || /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\u200e\u200f\u202a-\u202e\u2066-\u2069]/u.test(s)) return null
-  return s
-}
-
-/** An https URL on a named host: no login details, port, IP address or local name. */
-export function cleanUrl(v: unknown): string | null {
-  if (typeof v !== 'string' || v.length > 500) return null
-  try {
-    const u = new URL(v)
-    if (u.protocol !== 'https:' || u.username || u.password || u.port) return null
-    if (!/^([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/.test(u.hostname) || /\.(local|localhost|internal)$/.test(u.hostname)) return null
-    return u.href.length <= 500 ? u.href : null
-  } catch {
-    return null
-  }
-}
-
 const whole = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max
 
 /** Check an artist's draft and turn it into a bmx_records row (without the artist's key). Unknown fields are dropped. */
