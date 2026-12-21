@@ -1,7 +1,8 @@
 # Record shop (bMusicX.com)
 
 **Status, 21 Dec 2026: built, switched off, not live.** The first tables are in the production database, empty. The audio
-and review migration (`20261221_bmusic_record_audio.sql`) has not been applied yet.
+and review migration (`20261221_bmusic_record_audio.sql`) and the storage bucket (`20261221b_bmusic_record_bucket.sql`)
+have not been applied yet.
 
 The record shop sells albums and single tracks as limited runs. Each buyer gets a numbered copy, "copy N of M", which
 goes into their own bWalletX. bMusicX.com and the record shops in Scam City both link to it.
@@ -142,6 +143,6 @@ Tests: `bun test lib/bmusic`
 ## Before this goes live
 
 - One real mint and one real send-on, to confirm how the wallet's `id:` tag is set.
-- Apply `20261221_bmusic_record_audio.sql`, name the reviewers, and try one real upload and playback.
+- Apply `20261221_bmusic_record_audio.sql`, then `20261221b_bmusic_record_bucket.sql` as the storage tables' owner, name the reviewers, and try one real upload and playback.
 - Pages for artists, reviewers and owners. Only the API exists.
 - Card payments come later.

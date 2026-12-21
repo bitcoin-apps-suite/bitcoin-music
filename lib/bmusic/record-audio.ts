@@ -9,9 +9,9 @@ const MB = 1024 * 1024
 const DAY = 86_400
 /** Audio one artist may have stored that isn't approved yet, and the same for the whole shop. Keys are free to make. */
 export const MAX_ARTIST_BYTES = 600 * MB
-export const MAX_UNREVIEWED_BYTES = 3072 * MB
+export const MAX_UNREVIEWED_BYTES = 2048 * MB
 /** All record audio together: the server's disk is shared. */
-export const MAX_TOTAL_BYTES = 10_240 * MB
+export const MAX_TOTAL_BYTES = 5120 * MB
 export const MAX_DRAFTS = 10
 /** An upload must be confirmed within this time. Upload links must run out sooner, so a deleted file can't come back. */
 export const UPLOAD_SECS = 3 * 3600
