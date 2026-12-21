@@ -149,6 +149,7 @@ test('settle: pays once, can be called twice, and gives the number back when the
     release_id: release.id, copy_no: 7, quote_id: quoteId, buyer_identity_key: buyer, status: 'reserved', reserved_until: new Date(Date.now() + 60_000).toISOString(),
     outputs: s.outputs, inscription: s.inscription, txid: null, outpoint: null,
   }
+  let releaseStatus = 'on_sale'
   let accepts = false
   let broadcasts = 0
   const realFetch = globalThis.fetch
@@ -156,6 +157,7 @@ test('settle: pays once, can be called twice, and gives the number back when the
     const url = new URL(input)
     if (url.host === 'db.test') {
       if (url.pathname.endsWith('/rpc/bmx_rate_hit')) return Response.json(true)
+      if (url.pathname.endsWith('/bmx_records')) return Response.json([{ status: releaseStatus }])
       const match = [...url.searchParams].every(([k, v]) => !v.startsWith('eq.') || String(row[k]) === v.slice(3))
       if (match && init?.method === 'PATCH') Object.assign(row, JSON.parse(String(init.body)))
       return Response.json(match ? [{ ...row }] : [])
@@ -175,6 +177,11 @@ test('settle: pays once, can be called twice, and gives the number back when the
   try {
     assert.equal((await call((await sale((o) => { o[0].sats -= 1 })).tx)).status, 402)
     assert.equal(broadcasts, 0) // a short payment is never broadcast
+
+    releaseStatus = 'removed'
+    assert.equal((await call(s.tx)).status, 410)
+    assert.equal(broadcasts, 0) // a removed record's payment is never sent
+    releaseStatus = 'on_sale'
 
     assert.equal((await call(s.tx)).status, 502)
     assert.equal(row.status, 'reserved')

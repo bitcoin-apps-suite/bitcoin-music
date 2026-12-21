@@ -36,6 +36,8 @@ export const POST = shopRoute(async (request) => {
   const outpoint = `${txid}_${sale.vout}`
 
   if (row.status === 'reserved') {
+    const release = await getOne<{ status: string }>('bmx_records', 'id', row.release_id, 'status')
+    if (release?.status === 'removed' && !(await onNetwork(txid, 1))) return fail(410, 'this record is no longer sold; your payment was not sent')
     const late = Date.now() - Date.parse(row.reserved_until)
     if (late > 0 && (late > LATE_MS || !(await onNetwork(txid, 1)))) return fail(410, 'quote expired; ask for a new one')
     // Claim before broadcasting: from here the number can't be given to anyone else.

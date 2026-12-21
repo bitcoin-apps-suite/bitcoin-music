@@ -4,7 +4,8 @@
  */
 import { createHmac } from 'node:crypto'
 import { NextResponse } from 'next/server'
-import { query, rpc } from './db'
+import { rpc } from './db'
+import { isIdentityKey } from './records'
 import type { QuoteOutput } from './server'
 
 export const recordShopOn = () => process.env.RECORD_SHOP_ON === '1'
@@ -101,12 +102,9 @@ export async function onNetwork(txid: string, tries = 3): Promise<boolean> {
   return false
 }
 
-/**
- * Did this key buy a copy of this release here? Returns the copies it bought.
- * TODO (next phase): serve the full audio to owners behind this check. It must also look at who holds the copy's
- * outpoint now, because a copy can be sent on; this table only knows who bought it.
- */
-export const copiesBoughtBy = (identityKey: string, releaseId: string) =>
-  query<Pick<CopyRow, 'copy_no' | 'outpoint'>>(
-    `bmx_record_copies?release_id=eq.${encodeURIComponent(releaseId)}&buyer_identity_key=eq.${encodeURIComponent(identityKey)}&status=in.(paid,delivered)&select=copy_no,outpoint&order=copy_no`,
-  )
+/** Read the signed body every release and review route takes: { identityKey, ts, sig, … }. Null = malformed. */
+export async function readSigned(request: Request, max = 4096) {
+  const b = await readJson(request, max)
+  if (!b || !isIdentityKey(b.identityKey) || typeof b.ts !== 'number' || typeof b.sig !== 'string') return null
+  return b as Record<string, unknown> & { identityKey: string; ts: number; sig: string }
+}
