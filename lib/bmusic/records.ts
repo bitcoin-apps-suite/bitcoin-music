@@ -107,7 +107,7 @@ function wellFormed(b: Buffer): boolean {
     const first = b[p++]
     if (first === undefined) return NaN
     if (first < 0xfd) return first
-    const size = first === 0xfd ? 2 : first === 0xfe ? 4 : 0 // 8-byte counts can't fit in MAX_TX_BYTES
+    const size = first === 0xfd ? 2 : first === 0xfe ? 4 : 0 // 8-byte counts can't fit in a transaction this small
     if (!size || p + size > b.length) return NaN
     p += size
     return b.readUIntLE(p - size, size)
@@ -126,8 +126,8 @@ function wellFormed(b: Buffer): boolean {
 }
 
 /** Parse an untrusted raw transaction (hex; not BEEF), or null. */
-export function parseTx(hex: unknown): Transaction | null {
-  if (typeof hex !== 'string' || hex.length > MAX_TX_BYTES * 2 || hex.length % 2 || !/^[0-9a-f]+$/i.test(hex)) return null
+export function parseTx(hex: unknown, maxBytes = MAX_TX_BYTES): Transaction | null {
+  if (typeof hex !== 'string' || hex.length > maxBytes * 2 || hex.length % 2 || !/^[0-9a-f]+$/i.test(hex)) return null
   if (!wellFormed(Buffer.from(hex, 'hex'))) return null
   try {
     return Transaction.fromHex(hex)
