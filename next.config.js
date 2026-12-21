@@ -31,6 +31,15 @@ const nextConfig = {
           { key: 'Access-Control-Allow-Headers', value: 'Content-Type' },
         ],
       },
+      // Record shop API: public, no cookies; writes are signed by a wallet. 404 unless RECORD_SHOP_ON=1.
+      {
+        source: '/api/records/:path*',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Access-Control-Allow-Methods', value: 'GET, POST, OPTIONS' },
+          { key: 'Access-Control-Allow-Headers', value: 'Content-Type' },
+        ],
+      },
       // bMusic stream files: segments are encrypted, so any origin (bWalletX web, desktop, mobile) may fetch them.
       {
         source: '/bmusic/streams/:path*',
@@ -41,7 +50,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/((?!api/bmusic/|bmusic/streams/).*)',
+        source: '/((?!api/bmusic/|api/records|bmusic/streams/).*)',
         headers: [
           {
             key: 'Content-Security-Policy',
