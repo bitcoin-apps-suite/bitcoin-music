@@ -47,6 +47,7 @@ export function say(e: unknown): string {
     return `${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) ? '' : '.'}`
   }
   if (/denied|reject|cancel|declin|refused|you said no|user closed/i.test(text)) return 'Cancelled in your wallet.'
+  if (/insufficient|not enough|funds/i.test(text)) return 'Your wallet doesn’t have enough BSV for this. Top it up and try again.'
   if (/timeout|timed out/i.test(text)) return 'Your wallet didn’t answer. Open it and try again.'
   return 'Your wallet couldn’t do that. Unlock it and try again.'
 }

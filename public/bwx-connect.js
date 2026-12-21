@@ -76,7 +76,7 @@
       const { publicKey } = await wallet.getPublicKey({ identityKey: true });
       key = publicKey; handle = null; set(key);
       lookup(key);
-      document.dispatchEvent(new CustomEvent('bwalletx:connected', { detail: { identityKey: key } }));
+      document.dispatchEvent(new CustomEvent('bwalletx:connected', { detail: { identityKey: key, wallet } }));
     } catch (e) {
       if (interactive && e && e.code === 'NOT_FOUND') location.href = 'https://bwalletx.com/get';
       else if (interactive && !(e && e.name === 'AbortError')) console.warn('bWalletX connect:', e);
