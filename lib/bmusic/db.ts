@@ -2,11 +2,12 @@
  * Minimal PostgREST calls for the bMusic key server (self-hosted Supabase, service role). Server-side only.
  * No supabase-js: this repo can't add it (blocked exotic subdependency), and these four calls are all we need.
  */
-const base = () => {
+/** The Supabase site and the service-role headers. Never log or return these headers. */
+export const base = () => {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) throw new Error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set')
-  return { url: `${url}/rest/v1`, headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' } }
+  return { site: url, url: `${url}/rest/v1`, headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' } }
 }
 
 async function call<T>(path: string, init: RequestInit & { prefer?: string } = {}): Promise<T> {
