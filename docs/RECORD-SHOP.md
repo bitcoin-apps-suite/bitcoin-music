@@ -65,15 +65,34 @@ Payment is in BSV for now. Cards come later.
 | The copy: title, artist, copy number, run size, cover link, track titles | The full audio (**never** inscribed) |
 | The payments to the artist and the shop, and who a copy is sent on to | Who bought which copy, quotes, the artist's payout details |
 
+## Pages
+
+| Page | What it's for |
+|---|---|
+| `/records` | Records on sale |
+| `/records/<id>` | One record: previews, buying a copy, and full playback for a wallet that holds one |
+| `/records/mine` | The copies in the connected wallet, and the artist's own releases with any reviewer's note |
+| `/records/new` | Releasing a record: details, one MP3 per track, then review. A draft can be left and picked up again |
+| `/records/review` | The reviewers' queue. A wallet that isn't a reviewer sees its own identity key to copy |
+
+The site's existing "Connect bWalletX" is the sign-in. The wallet asks before each signed step, so the pages only sign
+when someone presses a button. A payment in progress is kept in the browser until the shop confirms it, so a reload or a
+dropped connection sends the same transaction again instead of paying twice. The form asks artists for a BSV address,
+because the shop has no other way yet to tell an artist about a payment to a key derived for them.
+
+Pages are in `app/records` and `components/bmx/records`; the wallet and API calls are in `lib/bmusic/record-client.ts`.
+
 ## For developers
 
-Everything is off unless the server has `RECORD_SHOP_ON=1`; otherwise every route answers 404. It also uses the existing
+Every page and route is off unless the server has `RECORD_SHOP_ON=1`; otherwise they answer 404. Nothing else on the site
+links to the pages yet. It also uses the existing
 `BMUSIC_SERVER_WIF`, `BMUSIC_KEYSTORE_SECRET` and Supabase settings. Reviewers' identity keys go in
 `RECORD_SHOP_REVIEWERS`, separated by commas.
 
 | Route | What it does |
 |---|---|
 | `GET /api/records` | Records on sale |
+| `GET /api/records/<id>` | One record, on sale or closed |
 | `POST /api/records/quote` | Reserves a copy: `{ releaseId, identityKey, ts, sig }` |
 | `POST /api/records/settle` | Checks and sends the payment: `{ quoteId, rawTx }` |
 | `POST /api/records/releases` | Saves an artist's draft: `{ identityKey, ts, sig, draft }` |
@@ -98,6 +117,9 @@ each spend to the output that is unspent now. WhatsOnChain names each spend; the
 a wrong output can't be passed off as the copy. A second service, api.1sat.app, must agree that the last output is
 unspent. The answer is remembered for a minute. A copy locked in a contract, such as a sale listing, can't be played
 until one key holds it again, and a copy can be followed through 20 moves.
+
+A copy is locked to a key under bMusicX's own protocol, `[2, 'bmusicx record copy']`, and kept in the `bmusicx records`
+basket. Wallets don't let a website use the general ordinals protocol and basket.
 
 To play, the holder's wallet uses the details it saved with the copy (`customInstructions`):
 
@@ -142,7 +164,7 @@ Tests: `bun test lib/bmusic`
 
 ## Before this goes live
 
-- One real mint and one real send-on, to confirm how the wallet's `id:` tag is set.
+- With a real wallet: one purchase, one playback and one send-on. The pages have only been run against a pretend wallet and API.
 - Apply `20261221_bmusic_record_audio.sql`, then `20261221b_bmusic_record_bucket.sql` as the storage tables' owner, name the reviewers, and try one real upload and playback.
-- Pages for artists, reviewers and owners. Only the API exists.
+- Link to `/records` from the rest of the site.
 - Card payments come later.

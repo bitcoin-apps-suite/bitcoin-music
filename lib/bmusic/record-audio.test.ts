@@ -6,7 +6,8 @@ import { ARTIST_AUTH_PROTOCOL } from './listeners'
 import { byteRange, readFrame, readMp3 } from './mp3'
 import { afterReview, isReviewer, MAX_DRAFTS, missingAudio, ownersCanPlay, REVIEWER_AUTH_PROTOCOL, trackList, trackNo, type RecordStatus, type ReviewAction } from './record-audio'
 import { currentHolder, HolderUnknown, keyHash, keyHashOf, liveChain, NoHolder, playMessage, signedBy, type Chain, type Outpoint } from './record-holder'
-import { inscriptionPrefix, P1SAT_PROTOCOL } from './records'
+import { COPY_PROTOCOL } from './record-copy'
+import { inscriptionPrefix } from './records'
 import { MAX_AUDIO_BYTES } from './storage'
 import { POST as createRoute } from '@/app/api/records/releases/route'
 import { POST as slotRoute } from '@/app/api/records/releases/[releaseId]/audio/route'
@@ -203,8 +204,8 @@ test('proof: the wallet’s own derived key signs, for this copy and track only'
   const wallet = new ProtoWallet(a)
   const sender = PrivateKey.fromRandom()
   for (const args of [
-    { protocolID: P1SAT_PROTOCOL, keyID: 'bmusicx-' + 'ab'.repeat(16), counterparty: 'self' }, // the buyer
-    { protocolID: P1SAT_PROTOCOL, keyID: 'sent-on', counterparty: id(sender) }, // someone it was sent to
+    { protocolID: COPY_PROTOCOL, keyID: 'bmusicx-' + 'ab'.repeat(16), counterparty: 'self' }, // the buyer
+    { protocolID: COPY_PROTOCOL, keyID: 'sent-on', counterparty: id(sender) }, // someone it was sent to
   ]) {
     const { publicKey } = await wallet.getPublicKey({ ...args, forSelf: true })
     const message = playMessage(releaseId, 7, 1, 1000)
