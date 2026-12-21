@@ -196,7 +196,7 @@ test('scripts: one key, with or without an inscription; nothing else', () => {
   const p = lock(a)
   for (const ok of [p, envelope + p, p + envelope, p + '6a03616263']) assert.equal(keyHashOf(Script.fromHex(ok)), hashOf(a))
   // OP_ELSE inside the envelope would run what follows it
-  for (const bad of ['51', p + '51', '51' + p, envelope, envelope + '51' + p, '0063036f7264675168' + p, p.replace('ac', 'ad'), '6a' + p]) assert.equal(keyHashOf(Script.fromHex(bad)), null, bad)
+  for (const bad of ['51', p + '51', '51' + p, envelope, envelope + '51' + p, '0063036f7264675168' + p, p.replace(/ac$/, 'ad'), '6a' + p]) assert.equal(keyHashOf(Script.fromHex(bad)), null, bad)
 })
 
 test('proof: the wallet’s own derived key signs, for this copy and track only', async () => {
