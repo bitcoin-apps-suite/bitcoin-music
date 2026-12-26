@@ -40,7 +40,7 @@ export function XHeader() {
         {/* One wallet control: Get bWalletX (no wallet here) / Connect / paymail pill (connected). */}
         <span data-bwx-connect="" suppressHydrationWarning />
       </nav>
-      <Script src="https://connect.bwalletx.com/v0.9/connect.js" crossOrigin="anonymous" strategy="afterInteractive" />
+      <Script src="/connect-load.js" strategy="afterInteractive" />
       <Script src="/bwx-connect.js" strategy="afterInteractive" />
     </header>
   )
