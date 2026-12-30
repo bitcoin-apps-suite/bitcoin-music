@@ -32,7 +32,7 @@ function artistsFrom(albums: ShelfAlbum[]): Artist[] {
 
 // Text-free hero clips (titles trimmed out): NPGX performances + the black/red/white NPG RED comic scenes.
 // Launch: lead with the black/red/white TERRORNODE comic scenes, then the performances (owner 31 Oct).
-const HERO_CLIPS = ['red-battle-scene-1', 'red-battle-scene-2', 'red-battle-scene-3', 'red-battle-scene-4', 'red-climax-battle-1', 'tokyo-gutter-queen', 'underground-empress', 'razor-kisses']
+const HERO_CLIPS = ['red-battle-scene-1', 'cartel-305-night', 'red-battle-scene-2', 'red-battle-scene-3', 'cartel-proof-of-work', 'tokyo-gutter-queen', 'cartel-sandwich-technique', 'red-battle-scene-4', 'red-climax-battle-1', 'cartel-the-anthem', 'underground-empress', 'razor-kisses']
 
 export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
   const N = albums.length
@@ -53,7 +53,11 @@ export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
   const nextClip = () => setClip(c => (c + 1) % HERO_CLIPS.length)
   useEffect(() => {
     const v = hv.current
-    if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {})
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Plays only while it can be seen.
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: 0.1 })
+    seen.observe(v)
+    return () => seen.disconnect()
   }, [])
   const toggleHeroSound = () => {
     const v = hv.current
