@@ -187,10 +187,14 @@
 .xs-top.rx-music .xs-h1{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
 .xs-top.rx-music .xs-h1 .xs-hb{color:#F5B800}
 .xs-top.rx-music .xs-h1 .rx-g{background:linear-gradient(90deg,#1d4ed8,#2F7BFF 45%,#bfdbfe);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000)}
-.rx-music .rx-ghost{position:absolute;right:-20px;bottom:-50px;font:800 clamp(140px,22vw,300px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(47,123,255,.3);z-index:1;pointer-events:none;white-space:nowrap}
 .rx-music .rx-eq{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(47,123,255,.32) 0 10px,transparent 10px 16px);clip-path:polygon(0 60%,4% 30%,8% 55%,12% 20%,16% 45%,20% 10%,24% 50%,28% 35%,32% 60%,36% 15%,40% 40%,44% 25%,48% 55%,52% 5%,56% 45%,60% 30%,64% 50%,68% 20%,72% 40%,76% 10%,80% 55%,84% 25%,88% 45%,92% 15%,96% 50%,100% 30%,100% 100%,0 100%);-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+/* RB, 30 Dec 2026: the name bigger and bolder, with nothing drawn behind it. The albums stay where they were. */
+.xs-top.rx-music .xs-h1{font-size:clamp(76px,13.2vw,200px);font-weight:700;letter-spacing:-.055em;line-height:.86;white-space:nowrap;margin:0 0 14px -.02em}
+.xs-top.rx-music .xs-h1 .rx-g{-webkit-text-stroke:.022em transparent;padding:0 .06em .06em .02em;margin-bottom:-.06em;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+.xs-top.rx-music .xs-h1 .xs-hb{height:1.02em;filter:drop-shadow(0 4px 0 #000)}
+@media(max-width:700px){.xs-top.rx-music .xs-h1{font-size:21.4vw;margin-top:34px}}
 .xs-top.rx-music .xs-in,.xs-top.rx-music .xs-nav{position:relative;z-index:2}.xs-top.rx-music .xs-snd{z-index:3}
-@media(max-width:700px){.rx-ghost,.rx-tx,.rx-lb,.rx-eq{display:none!important}}
+@media(max-width:700px){.rx-tx,.rx-lb,.rx-eq{display:none!important}}
 /* Copies line (legal ruling 2 Nov 2026: replaces the limited-edition mint panel) */
 .sx-copies{margin:14px 0 0;color:var(--muted);font-size:15px}
 /* NPGX logo on NPGX covers (owner 31 Oct) */

@@ -177,7 +177,22 @@ export const SCAMMERS_CARTEL: ShelfAlbum = {
   tracks: sc,
 }
 
-export const SHELF: ShelfAlbum[] = [TERRORNODE, SCAMMERS_CARTEL, VOID_MASS, PAPER_REED_B, TOKYO, NEON, VEXVOID, TERRORNODE_ALTS]
+// 45-second parts chosen so that none of them names a real person: some of the full songs do.
+const city: ShelfTrack[] = [
+  ['Tenth Street Door (Intro)', 189], ['Never Sell the Roadster', 197], ['Crossed Out in Wynwood', 182], ['Out the Driver’s Side', 173],
+  ['Lose Two, Take the Table', 196], ['Eighty-Three Bytes (BIP-110)', 182], ['Hashcash ’97', 150], ['Portugal by Ten', 188],
+  ['Withdrawals Paused', 166], ['We Wash Coins (Just Kidding)', 160], ['No Refunds at the Sinema', 175],
+  ['Miami Slice, Then the Bottle', 187], ['Robocab at Dawn (Outro)', 228],
+].map(([title, seconds], i) => ({ n: i + 1, title: title as string, seconds: seconds as number, src: `${AU}/scam-city/${String(i + 1).padStart(2, '0')}-sample.m4a`, clean: 'ear-check' as const }))
+
+export const SCAM_CITY: ShelfAlbum = {
+  slug: 'scam-city', title: 'Scam City', artist: 'Scammers Cartel', cover: '/bmx/covers/scam-city.webp',
+  line: 'One night in Miami, from the lounge door at 2 a.m. to a cab home at sunrise. The second album from the Scammers Cartel.', genre: 'Boom bap · hip hop', titleStyle: 'gold', accent: '#ff7ac8', live: false,
+  credits: ['Music: Scammers Cartel. Created with Suno; prompts and lyrics by b0ase.', 'The game: scammerscartel.com. Official visualizers: youtube.com/@ScammersCartel.'],
+  tracks: city,
+}
+
+export const SHELF: ShelfAlbum[] = [TERRORNODE, SCAM_CITY, SCAMMERS_CARTEL, VOID_MASS, PAPER_REED_B, TOKYO, NEON, VEXVOID, TERRORNODE_ALTS]
 
 /** Clip length for a track of `seconds` full length (matches how the samples were cut). */
 export const sampleLength = (seconds: number) => (seconds < 50 ? 20 : 45)
