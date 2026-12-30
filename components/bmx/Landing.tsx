@@ -193,7 +193,7 @@ export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
             <a className="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a>
           </div>
         </div>
-        <div className="rx-ghost" aria-hidden="true">MUSICX</div><div className="rx-eq" aria-hidden="true" />
+        <div className="rx-eq" aria-hidden="true" />
         <button className="xs-snd" type="button" aria-pressed={heroSound} onClick={toggleHeroSound}>&#9834; {heroSound ? 'Sound off' : 'Sound on'}</button>
       </section>
       <audio ref={audio} preload="none" />
