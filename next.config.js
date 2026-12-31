@@ -54,7 +54,7 @@ const nextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "frame-ancestors 'self' *.bitcoin-os.* localhost:* 127.0.0.1:*",
+            value: "frame-ancestors 'self' https://bitcoin-os.com https://*.bitcoin-os.com http://localhost:* http://127.0.0.1:*",
           },
           {
             key: 'Access-Control-Allow-Origin',

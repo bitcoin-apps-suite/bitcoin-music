@@ -97,7 +97,7 @@
 .sx-own h3{font-size:17px;margin-bottom:6px}
 .sx-own p{margin:0 0 12px;color:var(--muted);font-size:15px}
 @media(prefers-reduced-motion:reduce){.sx-case,.sx-btn{transition:none}}
-.sx-case-badge{right:12px}.sx-case-badge .sx-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sx-case-badge{right:12px}.sx-case-badge .sx-chip{max-width:100%;white-space:normal;line-height:1.25;border-radius:14px}
 @media(max-width:560px){.sx-logo-badge{right:6px;bottom:6px}}
 /* Landing (mirrors bgamesx.com: kicker, coverflow, centred info, dots) */
 .sx{--ch:min(52vh,420px,78vw)}
