@@ -38,7 +38,7 @@ export function XHeader() {
         <a className="xs-hs" href="/#artists">Artists</a>
         <a className="xs-hs" href="/#creators">For creators</a>
         {/* One wallet control: Get bWalletX (no wallet here) / Connect / paymail pill (connected). */}
-        <span data-bwx-connect="" suppressHydrationWarning />
+        <span data-bwx-connect="" data-full="" suppressHydrationWarning />
       </nav>
       <Script src="/connect-load.js" strategy="afterInteractive" />
       <Script src="/bwx-connect.js" strategy="afterInteractive" />
