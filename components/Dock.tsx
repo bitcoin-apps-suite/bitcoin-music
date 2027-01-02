@@ -71,7 +71,6 @@ const Dock: React.FC = () => {
 
   const dockApps: DockApp[] = [
     { id: 'bitcoin-os', name: 'Bitcoin OS', icon: Monitor, color: 'rainbow', url: 'https://bitcoin-os.vercel.app/' },
-    { id: 'bapps-store', name: 'Bitcoin Apps Store', icon: Store, color: 'rainbow', url: 'https://www.bitcoinapps.store/', isImage: true },
     { name: 'Bitcoin Wallet', icon: Wallet, color: 'rainbow', url: 'https://bitcoin-wallet-sable.vercel.app' },
     { name: 'Bitcoin Email', icon: Mail, color: 'rainbow', url: 'https://bitcoin-email.vercel.app' },
     { name: 'Bitcoin Music', icon: Music, color: 'rainbow', url: 'https://bitcoin-music.vercel.app', current: true },
@@ -177,23 +176,6 @@ const Dock: React.FC = () => {
           </button>
           <button 
             className="status-button" 
-            title="BAPPS"
-            onClick={() => window.location.href = 'https://www.bitcoinapps.store/'}
-          >
-            <Store className="status-icon" style={{ color: '#f97316' }} />
-          </button>
-          <button 
-            className="status-button" 
-            title="CashBoard"
-            onClick={() => window.location.href = 'https://www.cashboard.website/'}
-          >
-            <svg className="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} style={{ color: '#ffffff' }}>
-              <circle cx="12" cy="12" r="10" />
-              <path d="M15.5 9.5C14.815 8.574 13.743 8 12.5 8c-2.21 0-4 1.79-4 4s1.79 4 4 4c1.243 0 2.315-.574 3-1.5" />
-            </svg>
-          </button>
-          <button 
-            className="status-button" 
             title="Senseii"
             onClick={() => window.location.href = 'https://senseii-zeta.vercel.app/'}
           >
@@ -207,7 +189,7 @@ const Dock: React.FC = () => {
           <button 
             className="status-button" 
             title="NPG"
-            onClick={() => window.location.href = 'https://www.ninjapunkgirls.website'}
+            onClick={() => window.location.href = 'https://www.ninjapunkgirls.com'}
           >
             <Sparkles className="status-icon" style={{ color: '#ec4899' }} />
           </button>
