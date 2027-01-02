@@ -155,8 +155,9 @@ export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
 
   // Turns by itself every 4s (owner, 2 Jan 2027). Waits while music plays, and for 12s after any touch, click or key;
   // stops on hover, keyboard focus, off screen and for reduced motion.
+  const [still, setStill] = useState(false)
   const playingRef = useRef(playing)
-  playingRef.current = playing
+  playingRef.current = playing || still
   useEffect(() => {
     const el = flow.current
     const box = el?.parentElement
@@ -229,90 +230,65 @@ export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
               <a className="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a>
             </div>
           </div>
-          <div className="gb-card">
-            <div className="gb-top"><span>bMusicX</span><span>{g.tracks.length} tracks</span></div>
-            <a href={`/album/${g.slug}`} aria-label={`${g.title}: tracklist`}><img src={g.cover} alt="" /></a>
+          <div className="gb-cf" role="group" aria-roledescription="carousel" aria-label="Albums">
+            <div
+              className={`lx-flow${st.current.moved ? ' drag' : ''}`}
+              ref={flow}
+              tabIndex={0}
+              aria-label="Album cases. Use left and right arrow keys."
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault() }
+                else if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault() }
+              }}
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={onUp}
+            >
+              {albums.map((a, i) => {
+                let o = i - cur - drag
+                o = (((o % N) + N + N / 2) % N) - N / 2
+                const ab = Math.abs(o), s = Math.sign(o)
+                const x = ab < 1 ? o * cw * 0.62 : s * (cw * 0.62 + (ab - 1) * gap)
+                const ry = Math.max(-1, Math.min(1, o)) * -42
+                const z = -Math.min(ab, 1) * cw * 0.5 - Math.max(0, ab - 1) * 30
+                return (
+                  <div
+                    key={a.slug}
+                    className={`lx-cart${i === cur && !drag ? ' on' : ''}${drag ? ' nodur' : ''}`}
+                    style={{
+                      transform: `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`,
+                      zIndex: 100 - Math.round(ab * 10),
+                      opacity: ab > 1.4 ? 0 : 1, // the centre one and its two neighbours, so nothing covers the name
+                  pointerEvents: ab > 1.4 ? 'none' : undefined,
+                      filter: ab < 0.5 ? 'none' : `brightness(${Math.max(0.45, 1 - ab * 0.18).toFixed(2)})`,
+                    }}
+                    onClick={() => { if (!st.current.moved && i !== cur) go(i) }}
+                    role="group"
+                    aria-label={`${a.title} by ${a.artist}`}
+                    aria-hidden={i !== cur}
+                  >
+                    <Case a={a} big />
+                  </div>
+                )
+              })}
+              <button className="lx-arrow prev" type="button" aria-label="Previous album" onClick={() => go(cur - 1)}>&larr;</button>
+              <button className="lx-arrow next" type="button" aria-label="Next album" onClick={() => go(cur + 1)}>&rarr;</button>
+            </div>
             <div className="gb-row">
-              <div><b>{g.title}</b><small>{g.artist}</small></div>
-              <button className="gb-go" type="button" onClick={toggleFeatured} aria-label={!radio && isOn(g) ? `Pause ${g.title}` : `Play ${g.title}`}>{!radio && isOn(g) ? '❚❚' : '▶'}</button>
+              <a className="xs-btn xs-ghost" href={`/album/${g.slug}`}>Tracklist</a>
+              <button className="gb-still" type="button" onClick={() => setStill((v) => !v)} aria-pressed={still} aria-label={still ? 'Let the albums turn' : 'Stop the albums turning'}>{still ? 'Turn' : 'Hold'}</button>
+              {g.live ? (
+                <a className="gb-go" href={g.listenUrl} aria-label={`Listen to ${g.title} in bWalletX`}>▶</a>
+              ) : (
+                <button className="gb-go" type="button" onClick={toggleFeatured} aria-label={!radio && isOn(g) ? `Pause ${g.title}` : `Play ${g.title}`}>{!radio && isOn(g) ? '❚❚' : '▶'}</button>
+              )}
             </div>
           </div>
         </div>
         <button className="xs-snd" type="button" aria-pressed={heroSound} onClick={toggleHeroSound}>&#9834; {heroSound ? 'Sound off' : 'Sound on'}</button>
       </section>
       <audio ref={audio} preload="none" />
-
-      <section className="lx-hero" aria-roledescription="carousel" aria-label="Albums">
-        <p className="xs-kick">Pick an album</p>
-        <div
-          className={`lx-flow${st.current.moved ? ' drag' : ''}`}
-          ref={flow}
-          tabIndex={0}
-          aria-label="Album cases. Use left and right arrow keys."
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault() }
-            else if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault() }
-          }}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onUp}
-        >
-          {albums.map((a, i) => {
-            let o = i - cur - drag
-            o = (((o % N) + N + N / 2) % N) - N / 2
-            const ab = Math.abs(o), s = Math.sign(o)
-            const x = ab < 1 ? o * cw * 0.62 : s * (cw * 0.62 + (ab - 1) * gap)
-            const ry = Math.max(-1, Math.min(1, o)) * -42
-            const z = -Math.min(ab, 1) * cw * 0.5 - Math.max(0, ab - 1) * 30
-            return (
-              <div
-                key={a.slug}
-                className={`lx-cart${i === cur && !drag ? ' on' : ''}${drag ? ' nodur' : ''}`}
-                style={{
-                  transform: `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`,
-                  zIndex: 100 - Math.round(ab * 10),
-                  opacity: Math.max(0.25, 1 - ab * 0.14),
-                  filter: ab < 0.5 ? 'none' : `brightness(${Math.max(0.45, 1 - ab * 0.18).toFixed(2)})`,
-                }}
-                onClick={() => { if (!st.current.moved && i !== cur) go(i) }}
-                role="group"
-                aria-label={`${a.title} by ${a.artist}`}
-                aria-hidden={i !== cur}
-              >
-                <Case a={a} big />
-              </div>
-            )
-          })}
-          <button className="lx-arrow prev" type="button" aria-label="Previous album" onClick={() => go(cur - 1)}>&larr;</button>
-          <button className="lx-arrow next" type="button" aria-label="Next album" onClick={() => go(cur + 1)}>&rarr;</button>
-        </div>
-
-        <div className="lx-info">
-          {g.titleImg ? (<h1 className="wmark"><img src={g.titleImg} alt={g.title} />{g.titleSub && <span className="wsub">{g.titleSub}</span>}</h1>) : (<h1 className={g.titleStyle === 'drip' ? 'drip' : 'goldt'}>{g.title}</h1>)}
-          <p>{g.line}</p>
-          <div className="lx-meta">
-            <span className="sx-chip">{g.artist}</span>
-            <span className="sx-chip">{g.tracks.length} tracks · {mmss(g.tracks.reduce((n, t) => n + t.seconds, 0))}</span>
-            <StatusChip a={g} />
-          </div>
-          <div className="lx-plays">
-            {g.live ? (
-              <a className="sx-btn sx-gold" href={g.listenUrl}>&#9654; Listen in bWalletX</a>
-            ) : (
-              <button className="sx-btn sx-gold" type="button" onClick={() => play(g)}>
-                {isOn(g) ? '❚❚ Pause' : '▶ Play samples'}
-              </button>
-            )}
-            <a className="sx-btn sx-ghost" href={`/album/${g.slug}`}>Tracklist</a>
-          </div>
-          <div className="lx-dots" role="tablist" aria-label="Choose an album">
-            {albums.map((a, i) => (
-              <button key={a.slug} type="button" role="tab" aria-label={a.title} aria-current={i === cur} onClick={() => go(i)} />
-            ))}
-          </div>
-        </div>
-      </section>
 
       <div className="sx-wrap">
         {/* Hidden: CEO ruling 2 Nov 2026 pending review of % offers (s21) */}
