@@ -153,6 +153,35 @@ export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
     return () => { el.removeEventListener('wheel', onWheel); clearTimeout(idle) }
   }, [N])
 
+  // Turns by itself every 4s (owner, 2 Jan 2027). Waits while music plays, and for 12s after any touch, click or key;
+  // stops on hover, keyboard focus, off screen and for reduced motion.
+  const playingRef = useRef(playing)
+  playingRef.current = playing
+  useEffect(() => {
+    const el = flow.current
+    const box = el?.parentElement
+    if (!el || !box || N < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let hold = 0, seen = false, over = false
+    const touch = () => { hold = Date.now() + 12000 }
+    const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') over = true }
+    const leave = () => { over = false }
+    const evs = ['pointerdown', 'keydown', 'wheel', 'click'] as const
+    evs.forEach((n) => box.addEventListener(n, touch, { passive: true }))
+    box.addEventListener('pointerenter', enter)
+    box.addEventListener('pointerleave', leave)
+    const io = new IntersectionObserver((e) => { seen = e[0].isIntersecting }, { threshold: 0.4 })
+    io.observe(el)
+    const t = setInterval(() => {
+      if (seen && !over && !playingRef.current && !document.hidden && Date.now() > hold && !box.querySelector(':focus-visible')) setCur((c) => (c + 1) % N)
+    }, 4000)
+    return () => {
+      clearInterval(t); io.disconnect()
+      evs.forEach((n) => box.removeEventListener(n, touch))
+      box.removeEventListener('pointerenter', enter)
+      box.removeEventListener('pointerleave', leave)
+    }
+  }, [N])
+
   // Swipe / drag (vertical page scroll stays native via touch-action: pan-y).
   const st = useRef({ down: false, moved: false, x: 0, y: 0 })
   const onDown = (e: React.PointerEvent) => {
@@ -183,21 +212,32 @@ export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
   return (
     <main className="sx">
       <XStrip />
-      <section className="xs-top rx-music" aria-labelledby="xs-h1">
+      <section className="xs-top rx-music gb" aria-labelledby="xs-h1">
         <video className="xs-bg" ref={hv} src={`/bmx/hero/${HERO_CLIPS[clip]}.mp4`} poster="/bmx/hero/red-battle-scene-1.jpg" muted autoPlay={clip > 0} playsInline preload="metadata" aria-hidden="true" onEnded={nextClip} onError={nextClip} />
         <XHeader />
-        <div className="xs-wrap xs-in">
-          <h1 className="xs-h1" id="xs-h1"><svg className="xs-hb" viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span className="xs-sr">b</span><span className="xs-nm rx-g">MusicX</span></h1>
-          <p className="xs-lede">Free previews of every album.</p>
-          <div className="xs-ctas">
-            <button className="xs-btn xs-play" type="button" onClick={toggleFeatured} aria-pressed={!radio && isOn(g)}>{!radio && isOn(g) ? '❚❚ Pause' : '▶ Play'}</button>
-            <button className="xs-btn xs-ghost" type="button" onClick={toggleRadio} aria-pressed={radio && playing}>{radio && playing ? '❚❚ bRadioX' : '▶ bRadioX'}</button>
-            <a className="xs-btn xs-ghost" href="#shelf-h">Browse</a>
-            <a className="xs-btn xs-ghost" href="https://www.bchatx.com/s/bmusic">bMusic Lounge</a>
-            <a className="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a>
+        <div className="gb-b" aria-hidden="true"><svg viewBox="27 12 66 93"><path fill="currentColor" fillRule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z" /></svg></div>
+        <div className="gb-in">
+          <div>
+            <h1 className="xs-h1" id="xs-h1"><svg className="xs-hb" viewBox="27 12 66 93" aria-hidden="true" focusable="false"><path fill="currentColor" fillRule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z" /></svg><span className="xs-sr">b</span><span className="xs-nm rx-g">MusicX</span></h1>
+            <p className="gb-line">Press play.<br />Pick an album.</p>
+            <p className="xs-lede">Free previews of every album.</p>
+            <div className="xs-ctas">
+              <button className="xs-btn xs-play" type="button" onClick={toggleFeatured} aria-pressed={!radio && isOn(g)}>{!radio && isOn(g) ? '❚❚ Pause' : '▶ Play'}</button>
+              <button className="xs-btn xs-ghost" type="button" onClick={toggleRadio} aria-pressed={radio && playing}>{radio && playing ? '❚❚ bRadioX' : '▶ bRadioX'}</button>
+              <a className="xs-btn xs-ghost" href="#shelf-h">Browse</a>
+              <a className="xs-btn xs-ghost" href="https://www.bchatx.com/s/bmusic">bMusic Lounge</a>
+              <a className="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a>
+            </div>
+          </div>
+          <div className="gb-card">
+            <div className="gb-top"><span>bMusicX</span><span>{g.tracks.length} tracks</span></div>
+            <a href={`/album/${g.slug}`} aria-label={`${g.title}: tracklist`}><img src={g.cover} alt="" /></a>
+            <div className="gb-row">
+              <div><b>{g.title}</b><small>{g.artist}</small></div>
+              <button className="gb-go" type="button" onClick={toggleFeatured} aria-label={!radio && isOn(g) ? `Pause ${g.title}` : `Play ${g.title}`}>{!radio && isOn(g) ? '❚❚' : '▶'}</button>
+            </div>
           </div>
         </div>
-        <div className="rx-eq" aria-hidden="true" />
         <button className="xs-snd" type="button" aria-pressed={heroSound} onClick={toggleHeroSound}>&#9834; {heroSound ? 'Sound off' : 'Sound on'}</button>
       </section>
       <audio ref={audio} preload="none" />
@@ -248,7 +288,7 @@ export default function Landing({ albums }: { albums: ShelfAlbum[] }) {
           <button className="lx-arrow next" type="button" aria-label="Next album" onClick={() => go(cur + 1)}>&rarr;</button>
         </div>
 
-        <div className="lx-info" aria-live="polite">
+        <div className="lx-info">
           {g.titleImg ? (<h1 className="wmark"><img src={g.titleImg} alt={g.title} />{g.titleSub && <span className="wsub">{g.titleSub}</span>}</h1>) : (<h1 className={g.titleStyle === 'drip' ? 'drip' : 'goldt'}>{g.title}</h1>)}
           <p>{g.line}</p>
           <div className="lx-meta">
